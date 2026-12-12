@@ -1,0 +1,5 @@
+tag,columns,column_names,names_a_person
+Company name,4,VendorName,No
+Free text,5,Description,No
+Not sensitive,57,"Brand, City, Classification, Dollars, ExciseTax, Freight, InventoryId, InvoiceDate, PODate, PONumber, PayDate, Price, PurchasePrice, Quantity, ReceivingDate, SalesDate, SalesDollars, SalesPrice, SalesQuantity, Size, Store, VendorNo, VendorNumber, Volume, endDate, onHand, startDate",No
+Person name,1,Approval,No

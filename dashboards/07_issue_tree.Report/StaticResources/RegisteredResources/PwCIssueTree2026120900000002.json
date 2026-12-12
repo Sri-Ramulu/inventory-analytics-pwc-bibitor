@@ -1,0 +1,22 @@
+{
+  "name": "PwC Bibitor issue tree",
+  "dataColors": [
+    "#E0301E",
+    "#D6407E",
+    "#F2B8CF",
+    "#1A1A1A",
+    "#8C8C8C",
+    "#FDE5E2",
+    "#A61F12",
+    "#6B6B6B"
+  ],
+  "tableAccent": "#E0301E",
+  "foreground": "#1A1A1A",
+  "background": "#FFFFFF",
+  "good": "#1A1A1A",
+  "neutral": "#B8B8B8",
+  "bad": "#E0301E",
+  "maximum": "#E0301E",
+  "center": "#F2B8CF",
+  "minimum": "#FDE5E2"
+}

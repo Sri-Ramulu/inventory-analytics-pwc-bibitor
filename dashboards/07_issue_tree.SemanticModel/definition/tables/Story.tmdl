@@ -1,0 +1,50 @@
+/// The four lines Stage 3 hands to the next stage; the wording is in the measure, so every number in it is live
+table Story
+	lineageTag: f116428e-32c0-5946-b508-dec5341d9f27
+
+	/// One sentence per row of the Story table, written from the measures
+	measure 'What the data says' =
+			VAR n = SELECTEDVALUE ( Story[n] )
+			RETURN
+			    SWITCH (
+			        n,
+			        1, "Buying follows habit, not cover. " & FORMAT ( [Purchases into pairs over 90 days on 1 Jan] / 1000000, "$#,0.0" ) & "M" & " of purchases (" & FORMAT ( DIVIDE ( [Purchases into pairs over 90 days on 1 Jan], [Purchases] ), "0.0%" ) & ") went to pairs that opened the year with more than 90 days of stock. A run-out with nothing on order left the shelf empty for " & FORMAT ( [Days empty per run-out · Nothing on order], "0.0" ) & " days on average, against " & FORMAT ( [Days empty per run-out · Order already on the way], "0.0" ) & " when an order was on the way.",
+			        2, "The stock is not too large, it is in the wrong pairs: " & FORMAT ( DIVIDE ( [Excess at cost], [Stock at cost] ), "0.0%" ) & " of year-end stock lies beyond 90 days of sales, while " & FORMAT ( DIVIDE ( [Pairs that ran out], [Pairs ranged] ), "0.0%" ) & " of item-store pairs ran out at least once.",
+			        3, "The same items are too many in one store and missing in another: " & FORMAT ( DIVIDE ( [Excess in items that ran out in another store], [Excess at cost] ), "0.0%" ) & " of the excess sits in items that ran out in another store during the year, and " & FORMAT ( CALCULATE ( DIVIDE ( [Excess in items that ran out in another store], [Excess at cost] ), Stock[abc_class] = "A" ), "0.0%" ) & " for A items.",
+			        4, "Which item-store pairs will run out or build excess next, and how much money is at risk?"
+			    )
+		lineageTag: a5b90786-221a-518a-b919-915569ee7431
+
+	column n
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bdc60a04-284f-579a-90d7-2ca3d89aa075
+		summarizeBy: none
+		sourceColumn: n
+
+		annotation SummarizationSetBy = User
+
+	column reads_as
+		dataType: string
+		lineageTag: aa4e7ec8-f4b4-5652-9f71-2ff2b2e779d9
+		summarizeBy: none
+		sourceColumn: reads_as
+		sortByColumn: n
+
+		annotation SummarizationSetBy = User
+
+	partition Story = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [n = Int64.Type, reads_as = text], {
+				        {1, "Root cause"},
+				        {2, "Insight"},
+				        {3, "Complication"},
+				        {4, "Question for Notebook 2"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

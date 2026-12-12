@@ -1,0 +1,8 @@
+requirement,why,priority,in_source
+Cost and selling price per item,"Stock at cost, and the value of a lost sale",Must,✅ 2017PurchasePricesDec
+Lost sales,What an empty shelf cost,Should,❌ not recorded · estimated in Notebook 04
+Purchase receipts with order and receiving dates,When to reorder: how long an order takes to arrive,Must,✅ PurchasesFINAL12312016
+"Sales by item, store and day","Stock turns: the cost of goods sold, and the demand to cover",Must,✅ SalesFINAL12312016
+Stock counts at the start and end of the year,Stock turns: the stock it is divided by,Must,"✅ BegInvFINAL12312016, EndInvFINAL12312016"
+Stock on hand for every day,On the shelf: the days an item ran out,Must,❌ not recorded · rebuilt in 4.4
+Vendor invoices with freight,The cost of placing an order,Should,✅ InvoicePurchases12312016

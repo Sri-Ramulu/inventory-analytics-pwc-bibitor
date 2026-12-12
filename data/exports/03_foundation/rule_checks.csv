@@ -1,0 +1,14 @@
+rule_order,rule_group,rule,file,rows_tested,broken,result
+1,Arithmetic,Stock ties out: opening + received − sold = closing,all four,274649,0,✅ Pass
+2,Arithmetic,Sales dollars = units × selling price,sales,12825363,0,✅ Pass
+3,Arithmetic,Purchase dollars = units × cost,purchases,2372474,0,✅ Pass
+4,Arithmetic,"Units sold, received and counted are zero or more","sales, purchases, counts",15422326,0,✅ Pass
+5,Date order,Order ≤ receipt ≤ invoice ≤ payment,purchases,2372474,0,✅ Pass
+6,Keys,"One row per item, store and day",sales,12825363,0,✅ Pass
+7,Keys,One row per item in the price list,prices,12261,0,✅ Pass
+8,Keys,One spelling of InventoryId per item and store,all four,274649,1740,⚠️ Gap
+9,Links,"Invoice agrees with its order on vendor, units and dollars",invoices,5543,1336,⚠️ Gap
+10,Completeness,Every count row names the store's city,stock_end,224489,1284,⚠️ Gap
+11,Completeness,Selling price and cost are above $0.00,"sales, purchases",15197837,208,⚠️ Gap
+12,Completeness,"Price-list row has size, volume, price and cost",prices,12261,6,⚠️ Gap
+13,Completeness,Every day of 2016 has sales,sales,366,2,⚠️ Gap

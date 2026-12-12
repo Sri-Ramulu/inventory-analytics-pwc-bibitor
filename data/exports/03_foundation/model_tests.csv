@@ -1,0 +1,10 @@
+test_order,model_table,grain,model_rows,source_rows,duplicates,orphans,result
+0,dim_date,"One row per calendar day, no gap",428,428,0,0,✅ Pass
+1,dim_store,One row per store,80,80,0,0,✅ Pass
+2,dim_item,One row per item in the price list,12261,12261,0,0,✅ Pass
+3,dim_vendor,One row per vendor number,132,132,0,0,✅ Pass
+4,fact_sales,"One row per item, store and day with a sale",12825363,12825363,0,0,✅ Pass
+5,fact_purchases,"One row per order, item, store and receiving day",2372474,2372474,0,0,✅ Pass
+6,fact_invoices,One row per vendor invoice,5543,5543,0,0,✅ Pass
+7,fact_stock_count,One row per item and store on each count day,431018,431018,0,0,✅ Pass
+8,fact_stock_ledger,"One row per item, store and day with a movement",15375089,15375089,0,0,✅ Pass

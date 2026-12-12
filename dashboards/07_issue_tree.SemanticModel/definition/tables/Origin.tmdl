@@ -1,0 +1,37 @@
+/// How the pair stood on 1 January 2016, judged with the same sales rate
+table Origin
+	lineageTag: 1bb831e2-d436-5df5-a458-147a2df61b80
+
+	column origin_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f572508f-d587-5191-a91c-b527bb114a62
+		summarizeBy: none
+		sourceColumn: origin_no
+
+		annotation SummarizationSetBy = User
+
+	column origin
+		dataType: string
+		lineageTag: 9ac6ec7a-3fbe-5339-b307-cccd5bf6d7ba
+		summarizeBy: none
+		sourceColumn: origin
+		sortByColumn: origin_no
+
+		annotation SummarizationSetBy = User
+
+	partition Origin = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [origin_no = Int64.Type, origin = text], {
+				        {1, "Over 90 days on 1 Jan, bought again"},
+				        {2, "Over 90 days on 1 Jan, not bought again"},
+				        {3, "Within 90 days on 1 Jan"},
+				        {4, "Not stocked on 1 Jan"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

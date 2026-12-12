@@ -1,0 +1,26 @@
+# Olive Grove's lakehouse on one Kubernetes node (k3s) inside Docker Desktop. platform/up.py starts it, applies the
+# two workloads in platform/k3s/ (SeaweedFS and Trino) and seeds the source bucket. Nothing listens beyond this computer.
+name: olive-grove
+
+services:
+  k3s:
+    image: rancher/k3s:v1.37.3-k3s1
+    command: server --disable=traefik --disable=metrics-server   # No ingress and no metrics: two workloads only
+    privileged: true                                             # k3s runs the workloads' containers inside this one
+    restart: unless-stopped
+    tmpfs:
+      - /run
+      - /var/run
+    ulimits:
+      nproc: 65535
+      nofile:
+        soft: 65535
+        hard: 65535
+    volumes:
+      - k3s:/var/lib/rancher/k3s            # Cluster state, pulled images and the object store's disk
+    ports:
+      - 127.0.0.1:8333:8333                 # SeaweedFS · S3
+      - 127.0.0.1:8080:8080                 # Trino
+
+volumes:
+  k3s:

@@ -1,0 +1,26 @@
+object,kind,description,registered_on
+bronze.invoices,view,"Vendor invoices, one per purchase order, with freight.",2026-12-10
+bronze.prices,view,"Price list: one row per item with size, cost and selling price.",2026-12-10
+bronze.purchases,view,"Purchase receipts, one per order, item, store and receiving day, 2016. Grain confirmed in 2.1.",2026-12-10
+bronze.sales,view,"Daily sales lines, one per item, store and day with a sale, 2016. Grain confirmed in 2.1.",2026-12-10
+bronze.stock_begin,view,"Stock count on 2016-01-01, one row per item and store.",2026-12-10
+bronze.stock_end,view,"Stock count on 2016-12-31, one row per item and store.",2026-12-10
+gold.dim_date,view,"Date dimension: one row per day, 20 Dec 2015 to 19 Feb 2017.",2026-12-10
+gold.dim_item,view,"Item dimension: 12,261 items with code, class (olive oils or vinegars), size, cost, price and the price_missing flag.",2026-12-10
+gold.dim_store,view,"Store dimension: 80 stores with city, first and last sale.",2026-12-10
+gold.dim_vendor,view,"Vendor dimension: one row per vendor number, with a vendor code.",2026-12-10
+gold.fact_invoices,view,"Fact: one row per vendor invoice, flagged agrees_with_purchase_order.",2026-12-10
+gold.fact_purchases,view,"Fact: one row per order, item, store and receiving day, with lead time.",2026-12-10
+gold.fact_sales,view,"Fact: one row per item, store and day with a sale, with cost of goods sold at list cost.",2026-12-10
+gold.fact_stock_count,view,Fact: the opening and closing counts with stock at cost and at shelf price.,2026-12-10
+gold.fact_stock_ledger,view,Fact: stock on hand rebuilt for every pair and every day with a movement (the North Star's denominator). Input to Notebook 04.,2026-12-10
+gold.kpi_issue_tree_run_outs,view,"KPI table: run-outs and empty-shelf days by store, ABC class, cause and length of the gap, for Dashboard 2 (03_issue_tree/run_outs.csv).",2026-12-10
+gold.kpi_issue_tree_stock,view,"KPI table: item-store pairs by store, ABC class, cover and origin, with stock and excess at cost, for Dashboard 2 (03_issue_tree/stock.csv).",2026-12-10
+gold.kpi_scorecard,view,"KPI table: the North Star and the scorecard KPIs, July to December against January to June.",2026-12-10
+gold.kpi_scorecard_monthly,view,KPI table: one row per month with the measures Dashboards 1 and 2 read (02_scorecard/monthly.csv).,2026-12-10
+gold.kpi_scorecard_year,view,"KPI table: six year facts that cannot be added up month by month, for Dashboard 1 (02_scorecard/year.csv).",2026-12-10
+silver.invoices,view,"Vendor invoices, typed: one per purchase order; the approver's name replaced by a yes/no flag.",2026-12-10
+silver.prices,view,"Price list, typed: one row per item; 'Unknown' size and volume read as empty.",2026-12-10
+silver.purchases,view,"Purchase receipts, typed: one row per order, item, store and receiving day (2,372,474 rows).",2026-12-10
+silver.sales,view,"Daily sales lines, typed: one row per item, store and day with a sale (12,825,363 rows).",2026-12-10
+silver.stock_counts,view,"Both stock counts in one table, typed; missing cities taken from the store's other rows.",2026-12-10

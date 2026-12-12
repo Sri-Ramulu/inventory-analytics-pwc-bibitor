@@ -1,0 +1,38 @@
+/// How a pair's year-end stock stands against its own sales of 2016
+table Cover
+	lineageTag: 15fc1de6-006d-54e3-afe4-b95cd81b9a7a
+
+	column cover_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a40344ba-8c17-531a-998a-1cb70617c0c0
+		summarizeBy: none
+		sourceColumn: cover_no
+
+		annotation SummarizationSetBy = User
+
+	column cover
+		dataType: string
+		lineageTag: afce000f-76a3-5d87-8160-5ad3373e589c
+		summarizeBy: none
+		sourceColumn: cover
+		sortByColumn: cover_no
+
+		annotation SummarizationSetBy = User
+
+	partition Cover = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [cover_no = Int64.Type, cover = text], {
+				        {1, "Within 90 days of sales"},
+				        {2, "Over 90 days of sales"},
+				        {3, "No sales in 2016"},
+				        {4, "Not judged: ranged under 90 days"},
+				        {5, "Not in stock at year end"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

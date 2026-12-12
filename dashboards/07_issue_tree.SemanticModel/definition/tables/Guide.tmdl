@@ -1,0 +1,57 @@
+/// Definitions shown on the Guide page
+table Guide
+	lineageTag: 74f3c3e1-9208-5898-bdad-41f4b3a80ad0
+
+	column n
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b9f40d63-b1ab-5483-a8f4-c26d48e1a4c2
+		summarizeBy: none
+		sourceColumn: n
+
+		annotation SummarizationSetBy = User
+
+	column term
+		dataType: string
+		lineageTag: 3d3bfecc-1e77-5bc3-9adf-d7894a237e86
+		summarizeBy: none
+		sourceColumn: term
+		sortByColumn: n
+
+		annotation SummarizationSetBy = User
+
+	column meaning
+		dataType: string
+		lineageTag: 9fd636b5-95a2-5183-ad6c-ba0b0e258287
+		summarizeBy: none
+		sourceColumn: meaning
+
+		annotation SummarizationSetBy = User
+
+	column how_it_is_calculated
+		dataType: string
+		lineageTag: aa4df04d-dbcf-5e22-b8f7-9d52d21354ee
+		summarizeBy: none
+		sourceColumn: how_it_is_calculated
+
+		annotation SummarizationSetBy = User
+
+	partition Guide = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [n = Int64.Type, term = text, meaning = text, how_it_is_calculated = text], {
+				        {1, "Stock turns (North Star)", "How many times the average stock was sold in 2016.", "Cost of goods sold ÷ average stock at cost; × 366 ÷ days shown when fewer months are selected."},
+				        {2, "Item-store pair", "One item in one store. Items appear by number; no item name is loaded.", "A pair is ranged from its first to its last day with stock at the end of the day."},
+				        {3, "Excess (the 90-day rule)", "Year-end stock beyond 90 days of the pair's own sales, at cost.", "Units on hand − 90 × units sold per day while ranged, never below zero, × purchase price. Pairs ranged under 90 days are not judged."},
+				        {4, "Working stock", "Year-end stock within 90 days of sales.", "Stock at cost − excess − stock not judged."},
+				        {5, "Origin of the excess", "How the pair stood on 1 January, judged with the same 2016 sales rate, so with hindsight.", "Over 90 days on 1 Jan = opening stock above 90 days of sales. Bought again = units received in 2016."},
+				        {6, "Run-out and empty-shelf days", "The day a ranged pair's stock reaches zero, when it later comes back; and the days until it is back.", "Counted from the stock ledger. A pair that runs out and never returns in 2016 is not counted, so availability is an upper bound."},
+				        {7, "Order already on the way", "A purchase order placed on or before the day of the run-out and received after it.", "Otherwise the run-out had nothing on order."},
+				        {8, "ABC class", "A = the items that make the first 80% of cost of goods sold, B the next 15%, C the rest, with unsold items.", "Items ranked by their 2016 cost of goods sold."}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

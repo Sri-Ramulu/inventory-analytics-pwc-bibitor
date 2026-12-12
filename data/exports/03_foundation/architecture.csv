@@ -1,0 +1,9 @@
+layer,tool,location,role
+1 · Raw: Bronze,"CSV files, read in place",data/raw/ → bronze.*,"Copy the source as-is, 1:1, no business logic; names left out"
+2 · Clean: Silver,Parquet (zstd),data/lakehouse/silver/ → silver.*,"Clean, deduplicate, cast data types, conform keys"
+3 · Business: Gold,"Parquet, galaxy schema",data/lakehouse/gold/ → gold.*,"The dimensional model plus KPIs, ready for dashboards"
+Catalog,DuckDB schema,data/lakehouse/bibitor.duckdb → catalog.*,"Evidence, descriptions and tags from every step"
+Engine,DuckDB,Inside the notebook,SQL over Parquet; no server to run
+Exports,CSV,data/exports/,"Small tables for Excel, Power BI and Tableau"
+Lakehouse,Iceberg tables through Trino,Bucket lakehouse → lakehouse.*,"Keeps every layer the notebook puts back, and counts it back"
+Source,SeaweedFS on k3s,Bucket raw,System of record: the six files as PwC delivered them

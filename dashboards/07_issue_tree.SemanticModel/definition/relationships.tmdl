@@ -1,0 +1,16 @@
+relationship e699dac2-aefd-51e9-91ea-87573e6e2e28
+	fromColumn: Stock.store
+	toColumn: Store.store
+
+relationship a628fdc7-9924-599e-bfc8-668fc742b421
+	fromColumn: 'Run-outs'.store
+	toColumn: Store.store
+
+relationship b384e005-65df-5697-8154-8ea45ad770e0
+	fromColumn: Stock.cover_no
+	toColumn: Cover.cover_no
+
+relationship 759516c1-a535-5f8f-8a24-43144b469731
+	fromColumn: Stock.origin_no
+	toColumn: Origin.origin_no
+

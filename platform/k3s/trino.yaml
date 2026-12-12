@@ -1,0 +1,100 @@
+# Trino · the lakehouse's engine: it loads the Iceberg tables and counts them back
+#   catalog lakehouse   Iceberg tables in the bucket lakehouse, through SeaweedFS's catalog
+#   catalog staging     Parquet files in the bucket staging, read in place while they are loaded
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: trino-catalogs
+  namespace: lakehouse
+data:
+  lakehouse.properties: |
+    connector.name=iceberg
+    iceberg.catalog.type=rest
+    iceberg.rest-catalog.uri=http://seaweedfs:8181
+    iceberg.rest-catalog.warehouse=s3://lakehouse
+    iceberg.rest-catalog.security=SIGV4
+    iceberg.file-format=PARQUET
+    iceberg.unique-table-location=true
+    fs.native-s3.enabled=true
+    s3.endpoint=http://seaweedfs:8333
+    s3.path-style-access=true
+    s3.signer-type=AwsS3V4Signer
+    s3.region=us-east-1
+    s3.aws-access-key=${ENV:S3_ACCESS_KEY}
+    s3.aws-secret-key=${ENV:S3_SECRET_KEY}
+  staging.properties: |
+    connector.name=hive
+    hive.metastore=file
+    hive.metastore.catalog.dir=s3://staging/tables
+    hive.timestamp-precision=MICROSECONDS
+    fs.native-s3.enabled=true
+    s3.endpoint=http://seaweedfs:8333
+    s3.path-style-access=true
+    s3.signer-type=AwsS3V4Signer
+    s3.region=us-east-1
+    s3.aws-access-key=${ENV:S3_ACCESS_KEY}
+    s3.aws-secret-key=${ENV:S3_SECRET_KEY}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trino
+  namespace: lakehouse
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: trino
+  template:
+    metadata:
+      labels:
+        app: trino
+    spec:
+      enableServiceLinks: false             # No TRINO_PORT=tcp://… variable from the service of the same name
+      containers:
+        - name: trino
+          image: trinodb/trino:484
+          env:
+            - name: S3_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: object-store
+                  key: access-key
+            - name: S3_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: object-store
+                  key: secret-key
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              memory: 4Gi
+            limits:
+              memory: 8Gi                   # The image gives the JVM 80% of this
+          readinessProbe:
+            httpGet:
+              path: /v1/info
+              port: 8080
+            periodSeconds: 5
+          volumeMounts:
+            - name: catalogs
+              mountPath: /etc/trino/catalog
+      volumes:
+        - name: catalogs
+          configMap:
+            name: trino-catalogs
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: trino
+  namespace: lakehouse
+spec:
+  type: LoadBalancer                        # k3s binds the port on the node; Docker publishes 8080 to this computer
+  selector:
+    app: trino
+  ports:
+    - port: 8080

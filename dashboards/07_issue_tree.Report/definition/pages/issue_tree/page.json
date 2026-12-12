@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.4.0/schema.json",
+  "name": "issue_tree",
+  "displayName": "Issue tree",
+  "displayOption": "FitToPage",
+  "height": 800,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F6F1EE'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F6F1EE'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "pick_class",
+      "target": "root_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_class",
+      "target": "root_how",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_class",
+      "target": "node_a_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_class",
+      "target": "node_b_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_class",
+      "target": "split_0_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "pick_class",
+      "target": "split_1_value",
+      "type": "NoFilter"
+    }
+  ]
+}

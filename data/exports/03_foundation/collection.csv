@@ -1,0 +1,7 @@
+raw_view,file,version,downloaded_on,rows,units,dollars,size_mb,md5,recorded_on
+invoices,InvoicePurchases12312016.csv,"PwC case files, year to 2016-12-31",2026-12-07,5543,33584377.0,321900765.53,0.6,97f18b6abdf7174e0d8432ed8fa6fd21,2026-12-10
+prices,2017PurchasePricesDec.csv,"PwC case files, year to 2016-12-31",2026-12-07,12261,,,1.1,3d3c2f5815c6fbf629cb904f382d9a9a,2026-12-10
+purchases,PurchasesFINAL12312016.csv,"PwC case files, year to 2016-12-31",2026-12-07,2372474,33584377.0,321900765.53,383.1,b6688ba8efc6249a77b227c824adc63a,2026-12-10
+sales,SalesFINAL12312016.csv,"PwC case files, year to 2016-12-31",2026-12-07,12825363,32917876.0,452062952.02,1632.6,62d13586e4e73f1825454737663e06e1,2026-12-10
+stock_begin,BegInvFINAL12312016.csv,"PwC case files, year to 2016-12-31",2026-12-07,206529,4219275.0,,18.4,6700b915a2003da033997378b0786727,2026-12-10
+stock_end,EndInvFINAL12312016.csv,"PwC case files, year to 2016-12-31",2026-12-07,224489,4885776.0,,20.0,2d10bfcab3a215320b81c3d829e17839,2026-12-10

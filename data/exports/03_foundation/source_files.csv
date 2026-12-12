@@ -1,0 +1,7 @@
+raw_view,file,publisher,url,license,access,format
+invoices,InvoicePurchases12312016.csv,PwC case study,https://www.pwc.com/us/en/careers/university-relations/data-and-analytics-case-studies-files.html,No open license: kept local,Copy from SeaweedFS,CSV
+prices,2017PurchasePricesDec.csv,PwC case study,https://www.pwc.com/us/en/careers/university-relations/data-and-analytics-case-studies-files.html,No open license: kept local,Copy from SeaweedFS,CSV
+purchases,PurchasesFINAL12312016.csv,PwC case study,https://www.pwc.com/us/en/careers/university-relations/data-and-analytics-case-studies-files.html,No open license: kept local,Copy from SeaweedFS,CSV
+sales,SalesFINAL12312016.csv,PwC case study,https://www.pwc.com/us/en/careers/university-relations/data-and-analytics-case-studies-files.html,No open license: kept local,Copy from SeaweedFS,CSV
+stock_begin,BegInvFINAL12312016.csv,PwC case study,https://www.pwc.com/us/en/careers/university-relations/data-and-analytics-case-studies-files.html,No open license: kept local,Copy from SeaweedFS,CSV
+stock_end,EndInvFINAL12312016.csv,PwC case study,https://www.pwc.com/us/en/careers/university-relations/data-and-analytics-case-studies-files.html,No open license: kept local,Copy from SeaweedFS,CSV

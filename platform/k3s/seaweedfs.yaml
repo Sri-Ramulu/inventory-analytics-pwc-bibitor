@@ -1,0 +1,82 @@
+# SeaweedFS · the object store and the Iceberg catalog, in one process (weed mini)
+#   bucket raw        the six files as PwC delivered them (the source)
+#   bucket staging    Parquet on its way into the lakehouse, and Trino's list of staged tables
+#   bucket lakehouse  a table bucket: the Iceberg tables, served by the catalog on port 8181
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lakehouse
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: seaweedfs-data
+  namespace: lakehouse
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 20Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: seaweedfs
+  namespace: lakehouse
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate                          # One writer on the disk at a time
+  selector:
+    matchLabels:
+      app: seaweedfs
+  template:
+    metadata:
+      labels:
+        app: seaweedfs
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: seaweedfs
+          image: chrislusf/seaweedfs:4.57
+          args: ["mini", "-dir=/data", "-bucket=raw,staging", "-tableBucket=lakehouse"]
+          env:
+            - name: AWS_ACCESS_KEY_ID       # The one identity: the notebooks and Trino sign with it
+              valueFrom:
+                secretKeyRef:
+                  name: object-store
+                  key: access-key
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: object-store
+                  key: secret-key
+          ports:
+            - containerPort: 8333           # S3
+            - containerPort: 8181           # Iceberg REST catalog
+          readinessProbe:
+            tcpSocket:
+              port: 8333
+            periodSeconds: 5
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: seaweedfs-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: seaweedfs
+  namespace: lakehouse
+spec:
+  type: LoadBalancer                        # k3s binds the ports on the node; Docker publishes 8333 to this computer
+  selector:
+    app: seaweedfs
+  ports:
+    - name: s3
+      port: 8333
+    - name: iceberg
+      port: 8181

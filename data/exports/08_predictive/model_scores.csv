@@ -1,0 +1,6 @@
+method,wape_units,wape_cost,bias,model,auc,pairs_flagged,precision,recall,run-outs_caught_at_same_count,empty_days_caught_at_same_count
+Last 28 days repeated,0.52481,0.55574,-0.05478,Demand,,,,,,
+"Last 91 days, scaled to 28",0.50537,0.53079,-0.08635,Demand,,,,,,
+Demand model,0.44859,0.47990,0.01096,Demand,,,,,,
+Cover under 28 days,,,,Run-out,0.71117,136465.00000,0.18004,0.37126,0.26553,0.34831
+Run-out model (p ≥ 0.5),,,,Run-out,0.83212,15924.00000,0.56751,0.13656,0.35551,0.50830

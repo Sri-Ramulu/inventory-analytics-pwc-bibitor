@@ -1,0 +1,120 @@
+/// One row per store
+table Store
+	lineageTag: 65d3be7e-d759-51df-a1ab-aa151f15e2da
+
+	column store
+		dataType: int64
+		formatString: 0
+		lineageTag: cca130e9-719c-5591-b29f-5e8c927ca0d4
+		summarizeBy: none
+		sourceColumn: store
+
+		annotation SummarizationSetBy = User
+
+	column city
+		dataType: string
+		lineageTag: 3bbfeca4-2a51-544a-9418-2fa6f7f88a29
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = User
+
+	column store_name
+		dataType: string
+		lineageTag: 400af6e8-8c0f-5f07-96f0-a23a28b152f2
+		summarizeBy: none
+		sourceColumn: store_name
+		sortByColumn: store
+
+		annotation SummarizationSetBy = User
+
+	partition Store = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [store = Int64.Type, city = text, store_name = text], {
+				        {1, "Hardersfield", "Store 1 · Hardersfield"},
+				        {2, "Ashborne", "Store 2 · Ashborne"},
+				        {3, "Hornsey", "Store 3 · Hornsey"},
+				        {4, "Eanverness", "Store 4 · Eanverness"},
+				        {5, "Sutton", "Store 5 · Sutton"},
+				        {6, "Goulcrest", "Store 6 · Goulcrest"},
+				        {7, "Stanmore", "Store 7 · Stanmore"},
+				        {8, "Alnerwick", "Store 8 · Alnerwick"},
+				        {9, "Blackpool", "Store 9 · Blackpool"},
+				        {10, "Hornsey", "Store 10 · Hornsey"},
+				        {11, "Cardend", "Store 11 · Cardend"},
+				        {12, "Leeside", "Store 12 · Leeside"},
+				        {13, "Tarmsworth", "Store 13 · Tarmsworth"},
+				        {14, "Bromwich", "Store 14 · Bromwich"},
+				        {15, "Wanborne", "Store 15 · Wanborne"},
+				        {16, "Lundy", "Store 16 · Lundy"},
+				        {17, "Oldham", "Store 17 · Oldham"},
+				        {18, "Furness", "Store 18 · Furness"},
+				        {19, "Wintervale", "Store 19 · Wintervale"},
+				        {20, "Bredwardine", "Store 20 · Bredwardine"},
+				        {21, "Balerno", "Store 21 · Balerno"},
+				        {22, "Sharnwick", "Store 22 · Sharnwick"},
+				        {23, "Arbington", "Store 23 · Arbington"},
+				        {24, "Palperroth", "Store 24 · Palperroth"},
+				        {25, "Caershire", "Store 25 · Caershire"},
+				        {26, "Knife'S Edge", "Store 26 · Knife'S Edge"},
+				        {27, "Mountmend", "Store 27 · Mountmend"},
+				        {28, "Larnwick", "Store 28 · Larnwick"},
+				        {29, "Aylesbury", "Store 29 · Aylesbury"},
+				        {30, "Culcheth", "Store 30 · Culcheth"},
+				        {31, "Hornsey", "Store 31 · Hornsey"},
+				        {32, "Mountmend", "Store 32 · Mountmend"},
+				        {33, "Hornsey", "Store 33 · Hornsey"},
+				        {34, "Pitmerden", "Store 34 · Pitmerden"},
+				        {35, "Halivaara", "Store 35 · Halivaara"},
+				        {36, "Lewes", "Store 36 · Lewes"},
+				        {37, "Paethsmouth", "Store 37 · Paethsmouth"},
+				        {38, "Goulcrest", "Store 38 · Goulcrest"},
+				        {39, "Easthallow", "Store 39 · Easthallow"},
+				        {40, "Bullmar", "Store 40 · Bullmar"},
+				        {41, "Larnwick", "Store 41 · Larnwick"},
+				        {42, "Black Hollow", "Store 42 · Black Hollow"},
+				        {43, "Wolford", "Store 43 · Wolford"},
+				        {44, "Porthcrawl", "Store 44 · Porthcrawl"},
+				        {45, "Veritas", "Store 45 · Veritas"},
+				        {46, "Tywardreath", "Store 46 · Tywardreath"},
+				        {47, "Pella'S Wish", "Store 47 · Pella'S Wish"},
+				        {48, "Norfolk", "Store 48 · Norfolk"},
+				        {49, "Garigill", "Store 49 · Garigill"},
+				        {50, "Mountmend", "Store 50 · Mountmend"},
+				        {51, "Aberdeen", "Store 51 · Aberdeen"},
+				        {52, "Graycott", "Store 52 · Graycott"},
+				        {53, "Hillfar", "Store 53 · Hillfar"},
+				        {54, "Guthram", "Store 54 · Guthram"},
+				        {55, "Dry Gulch", "Store 55 · Dry Gulch"},
+				        {56, "Beggar'S Hole", "Store 56 · Beggar'S Hole"},
+				        {57, "Lanteglos", "Store 57 · Lanteglos"},
+				        {58, "Hartlepool", "Store 58 · Hartlepool"},
+				        {59, "Claethorpes", "Store 59 · Claethorpes"},
+				        {60, "Irragin", "Store 60 · Irragin"},
+				        {61, "Aethelney", "Store 61 · Aethelney"},
+				        {62, "Kilmarnock", "Store 62 · Kilmarnock"},
+				        {63, "Swordbreak", "Store 63 · Swordbreak"},
+				        {64, "Cesterfield", "Store 64 · Cesterfield"},
+				        {65, "Luton", "Store 65 · Luton"},
+				        {66, "Eanverness", "Store 66 · Eanverness"},
+				        {67, "Eanverness", "Store 67 · Eanverness"},
+				        {68, "Solaris", "Store 68 · Solaris"},
+				        {69, "Mountmend", "Store 69 · Mountmend"},
+				        {70, "Keld", "Store 70 · Keld"},
+				        {71, "Clarcton", "Store 71 · Clarcton"},
+				        {72, "Hardersfield", "Store 72 · Hardersfield"},
+				        {73, "Doncaster", "Store 73 · Doncaster"},
+				        {74, "Paentmarwy", "Store 74 · Paentmarwy"},
+				        {75, "Barncombe", "Store 75 · Barncombe"},
+				        {76, "Doncaster", "Store 76 · Doncaster"},
+				        {77, "Tamworth", "Store 77 · Tamworth"},
+				        {78, "Easthaven", "Store 78 · Easthaven"},
+				        {79, "Ballymena", "Store 79 · Ballymena"},
+				        {81, "Pembroke", "Store 81 · Pembroke"}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

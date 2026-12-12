@@ -1,0 +1,194 @@
+/// data/exports/07_issue_tree/monthly.csv: the months of Dashboard 1, which carry the North Star
+table Month
+	lineageTag: fd04ceb2-a160-53a7-8503-a8ffabcd25d1
+
+	/// Sales of 2016 at cost
+	measure 'Cost of goods sold' = SUM ( Month[cost_of_goods_sold] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 01c61e9f-ed1c-5592-8939-fe0e572734f1
+
+	/// Stock at cost, averaged over every day shown
+	measure 'Average stock at cost' = DIVIDE ( SUM ( Month[stock_cost_day_sum] ), SUM ( Month[days] ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 82549239-7119-5c6c-89a6-553ba4172d68
+
+	/// The North Star: cost of goods sold ÷ average stock at cost, on a full-year basis
+	measure 'Stock turns' = DIVIDE ( SUM ( Month[cost_of_goods_sold] ) * 366, SUM ( Month[stock_cost_day_sum] ) )
+		formatString: 0.00
+		lineageTag: 9ef19a70-1117-518c-baaf-f6bae066d73e
+
+	/// Cost of goods sold ÷ average stock, for the North Star node
+	measure 'Stock turns, as a division' = FORMAT ( [Cost of goods sold] / 1000000, "$#,0.0" ) & "M" & " ÷ " & FORMAT ( [Average stock at cost] / 1000000, "$#,0.0" ) & "M"
+		lineageTag: 58519740-e653-56de-a442-d0bdf6aaad5d
+
+	measure 'Cost of goods sold, in millions' = FORMAT ( [Cost of goods sold] / 1000000, "$#,0.0" ) & "M"
+		displayFolder: Issue tree nodes
+		lineageTag: 5d2e9ccd-ecf2-521c-b11a-8b7cfcb4f587
+
+	/// Stock at cost on the last day of each month shown
+	measure 'Stock at cost, month end' = SUM ( Month[stock_cost_month_end] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: bea8e4e7-fb25-53c0-adc3-0654fe14b663
+
+	/// Stock beyond 90 days of sales on the last day of each month shown
+	measure 'Excess at cost, month end' = SUM ( Month[excess_cost_month_end] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: f61fec3d-853b-5f6d-9cd5-29487efa6207
+
+	/// Days on which a pair is ranged: from its first to its last day with stock
+	measure 'Ranged item-store days' = SUM ( Month[ranged_days] )
+		formatString: #,0
+		lineageTag: 1439ffc4-4050-59b0-881b-abafb3b91ff6
+
+	measure 'Cost of goods sold, first half' = CALCULATE ( SUM ( Month[cost_of_goods_sold] ), Month[month_no] <= 6 )
+		formatString: #,0
+		lineageTag: 407e63a6-43bc-5541-8cb7-20075b2dc63f
+
+	measure 'Cost of goods sold, second half' = CALCULATE ( SUM ( Month[cost_of_goods_sold] ), Month[month_no] > 6 )
+		formatString: #,0
+		lineageTag: 3e305d24-6f58-5852-a79f-a39bcec7ec9f
+
+	measure 'Stock days at cost, first half' = CALCULATE ( SUM ( Month[stock_cost_day_sum] ), Month[month_no] <= 6 )
+		formatString: #,0
+		lineageTag: f123f396-4b16-5a5a-91bd-177e811ec33e
+
+	measure 'Stock days at cost, second half' = CALCULATE ( SUM ( Month[stock_cost_day_sum] ), Month[month_no] > 6 )
+		formatString: #,0
+		lineageTag: 2bbf1188-1f44-5008-b3ab-285e0a386b19
+
+	measure 'Days in the year' = CALCULATE ( SUM ( Month[days] ), ALL ( Month ) )
+		formatString: 0
+		lineageTag: f93049e3-44da-536d-af54-976f13426961
+
+	/// Stock turns of January to June, as a yearly rate
+	measure 'Stock turns, first half' = DIVIDE ( [Days in the year] * [Cost of goods sold, first half], [Stock days at cost, first half] )
+		formatString: 0.00
+		lineageTag: 2c44daa5-fb36-5e5d-a696-ec402eb45c48
+
+	/// Stock turns of July to December, as a yearly rate
+	measure 'Stock turns, second half' = DIVIDE ( [Days in the year] * [Cost of goods sold, second half], [Stock days at cost, second half] )
+		formatString: 0.00
+		lineageTag: 1d9760e7-5e5c-50a3-a1a4-460dcefa2940
+
+	measure 'Change in stock turns' = [Stock turns, second half] - [Stock turns, first half]
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 221581dc-3f87-5f55-94d4-cbb58ea764e9
+
+	/// Midpoint method: the change in selling, at the average of the two halves' stock
+	measure 'Selling effect' = [Days in the year] * ( [Cost of goods sold, second half] - [Cost of goods sold, first half] ) * ( DIVIDE ( 1, [Stock days at cost, first half] ) + DIVIDE ( 1, [Stock days at cost, second half] ) ) / 2
+		formatString: +0.00;-0.00;0.00
+		lineageTag: e31ebd87-8d04-5ddc-a751-7b922f4160d3
+
+	/// Midpoint method: the change in stock, at the average of the two halves' selling
+	measure 'Stock effect' = [Days in the year] * ( [Cost of goods sold, first half] + [Cost of goods sold, second half] ) / 2 * ( DIVIDE ( 1, [Stock days at cost, second half] ) - DIVIDE ( 1, [Stock days at cost, first half] ) )
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 1a58992b-2841-5784-bc14-1eeae12c3d0e
+
+	measure 'Stock turns, first to second half' = FORMAT ( [Stock turns, first half], "0.00" ) & " → " & FORMAT ( [Stock turns, second half], "0.00" )
+		lineageTag: c074ac96-ac62-5822-bfea-600e96c2663d
+
+	column month_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 38c36661-97eb-59e2-bf3a-f71275e232a9
+		summarizeBy: none
+		sourceColumn: month_no
+
+		annotation SummarizationSetBy = User
+
+	column month_start
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 85fe8afb-8f5d-5fd6-a1f1-7b18744beb73
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column days
+		dataType: int64
+		formatString: 0
+		lineageTag: 74bae4cf-cdf4-5136-8f3c-7ea9851e077e
+		summarizeBy: none
+		sourceColumn: days
+
+		annotation SummarizationSetBy = User
+
+	column cost_of_goods_sold
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3897fb33-ecb6-5bfc-a36d-99d740f525a1
+		summarizeBy: none
+		sourceColumn: cost_of_goods_sold
+
+		annotation SummarizationSetBy = User
+
+	column stock_cost_day_sum
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2a6079be-0ed8-508f-ab41-104a21a90595
+		summarizeBy: none
+		sourceColumn: stock_cost_day_sum
+
+		annotation SummarizationSetBy = User
+
+	column stock_cost_month_end
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2f87fa34-ea85-5ee0-b59a-cbd70698b96f
+		summarizeBy: none
+		sourceColumn: stock_cost_month_end
+
+		annotation SummarizationSetBy = User
+
+	column excess_cost_month_end
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f7271a5b-acc7-5872-a381-ff7f7cb787c7
+		summarizeBy: none
+		sourceColumn: excess_cost_month_end
+
+		annotation SummarizationSetBy = User
+
+	column ranged_days
+		dataType: int64
+		formatString: 0
+		lineageTag: d11eb0b4-beac-5731-a79e-3be0c934caa0
+		summarizeBy: none
+		sourceColumn: ranged_days
+
+		annotation SummarizationSetBy = User
+
+	column out_of_stock_days
+		dataType: int64
+		formatString: 0
+		lineageTag: d9dd8986-b9f0-54c0-ae8c-9b855effd0b4
+		summarizeBy: none
+		sourceColumn: out_of_stock_days
+
+		annotation SummarizationSetBy = User
+
+	partition Month = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [month_no = Int64.Type, month_start = date, days = Int64.Type, cost_of_goods_sold = number, stock_cost_day_sum = number, stock_cost_month_end = number, excess_cost_month_end = number, ranged_days = Int64.Type, out_of_stock_days = Int64.Type], {
+				        {1, #date(2016, 1, 1), 31, 20049588.37, 1507482542.39, 47378964.22, 12732718.54, 6299268, 49091},
+				        {2, #date(2016, 2, 1), 29, 19662860, 1393633067.96, 47549944.97, 12569229.11, 5936514, 103482},
+				        {3, #date(2016, 3, 1), 31, 19769508.19, 1477210355.46, 48764386.94, 12417015.69, 6353273, 127588},
+				        {4, #date(2016, 4, 1), 30, 21039377.01, 1445678490.74, 48611056.32, 12853428.28, 6195088, 139252},
+				        {5, #date(2016, 5, 1), 31, 24553237.82, 1539075934.29, 50497589.16, 12857775.3, 6554936, 167960},
+				        {6, #date(2016, 6, 1), 30, 27361460.82, 1554190210.28, 52257124.52, 12837908.68, 6416558, 170639},
+				        {7, #date(2016, 7, 1), 31, 35252764.52, 1591838929.32, 50412744.45, 12529309.8, 6636109, 191864},
+				        {8, #date(2016, 8, 1), 31, 27375368.47, 1629110823.43, 54492364.99, 13694820.5, 6686149, 172480},
+				        {9, #date(2016, 9, 1), 30, 26126030.77, 1630771657.37, 55887755.29, 14249535.57, 6620643, 152131},
+				        {10, #date(2016, 10, 1), 31, 25171671.84, 1750419144.92, 58437057.22, 15440778.58, 6870531, 128120},
+				        {11, #date(2016, 11, 1), 30, 29963122.65, 1770067680.42, 60039564.79, 16631442.61, 6655901, 85569},
+				        {12, #date(2016, 12, 1), 31, 37060309.48, 1804080452.92, 55429569, 16005944.2, 6831015, 54735}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
