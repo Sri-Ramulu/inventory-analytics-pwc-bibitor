@@ -1,8 +1,83 @@
-# PwC Bibitor · Store Inventory Planning
+<p align="center"><img src="docs/banner.png" alt="Olive Grove Markets · Store Inventory Planning" width="100%"></p>
+
+# Olive Grove Markets · Store Inventory Planning
+
+**Stop what won't sell. Rescue what will run out.**  
+One rule tells buyers which orders to stop and which item-store pairs to rescue each week, without losing sales.
+
+![Python](https://img.shields.io/badge/Python-notebooks-3776AB?style=flat-square) ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFF000?style=flat-square) ![Apache Iceberg](https://img.shields.io/badge/Apache%20Iceberg-lakehouse-4E8EE9?style=flat-square) ![Trino](https://img.shields.io/badge/Trino-query-DD00A1?style=flat-square) ![SeaweedFS](https://img.shields.io/badge/SeaweedFS-k3s-2D9C9C?style=flat-square) ![LightGBM](https://img.shields.io/badge/LightGBM-forecast-2E7D32?style=flat-square) ![Excel](https://img.shields.io/badge/Excel-scorecard-217346?style=flat-square) ![Power BI](https://img.shields.io/badge/Power%20BI-issue%20tree-F2C811?style=flat-square) ![Tableau](https://img.shields.io/badge/Tableau-closed%20loop-E97627?style=flat-square)
 
 **SCOR P3 Plan Source** · *How much of each item should each store hold, and when should it reorder?*
 
 Project ② of three connected supply chain projects: ① Walmart M5 (forecast and range) → ② PwC Bibitor (stock rule) → ③ AdventureWorks (dated make and buy plan).
+
+> Built on the PwC Bibitor case-study data (80 stores, 15.6M rows), presented as Olive Grove Markets. The case files have no open license, so they stay out of this repository.
+
+## The result
+
+| July–December, replayed day by day | What the stores did | With the rule |
+|---|---|---|
+| Stock turns (a year, at cost) | 6.73 | **7.20** |
+| Average stock at cost | $51.0M | **$47.9M** |
+| Empty-shelf pair-days | 7.28M | **1.27M** (−82.6%) |
+| Demand served | 98.07% | **98.35%** |
+
+Replayed against the stores' own orders; with no change the replay reproduces the stock ledger exactly. A replay, not a live trial.
+
+## See it
+
+| Scorecard · Excel | Issue tree · Power BI |
+|---|---|
+| ![Scorecard](docs/screenshots/scorecard.png) | ![Issue tree](docs/screenshots/issue_tree.png) |
+| **What happened?** The North Star and a balanced scorecard, every figure a formula. | **Why did it happen?** The change split into its drivers, down to the root cause. |
+
+**Closed loop · Tableau.** Prediction against outcome, action against outcome, and drift, rescored every cycle.
+
+![Closed loop](docs/screenshots/closed_loop.png)
+
+Architecture and schema: [`reports/01_architecture.png`](reports/01_architecture.png) · [`reports/02_schema.png`](reports/02_schema.png). All dashboards as PDFs in [`dashboards/`](dashboards/).
+
+## Contents
+
+[The problem](#the-problem) · [How it works](#how-it-works) · [What's in it](#whats-in-it) · [What is checked, and what isn't](#what-is-checked-and-what-isnt) · [Seven stages in detail](#seven-stages-seven-files) · [How to run](#how-to-run) · [Built with](#built-with)
+
+## The problem
+
+Olive Grove Markets runs 80 stores and 271,660 item-store pairs. At year end 28.9% of stock is excess, yet 22.5% of pairs ran out during the year: too much of the wrong stock, too little of the right. Buyers need a rule that fixes both at once.
+
+## How it works
+
+1. **Land.** PwC's six case files sit in SeaweedFS object storage on k3s.
+2. **Build.** The notebooks build a lakehouse in DuckDB (Bronze → Silver → Gold, a galaxy schema) and keep every layer as Iceberg tables, loaded and counted back by Trino.
+3. **Explain.** A balanced scorecard (Excel) and an issue tree (Power BI): faster selling lifted turns by 1.87, extra stock took back 0.80.
+4. **Predict.** LightGBM forecasts demand and scores which pairs will run out, 28 days ahead.
+5. **Decide.** Stop any order that would take a pair above 90 days of cover; rescue pairs at their reorder point every week.
+6. **Close the loop.** A Tableau dashboard tracks the rule month by month and flags forecast drift.
+
+## What's in it
+
+| | |
+|---|---|
+| Lakehouse | SeaweedFS → DuckDB → Iceberg on Trino · galaxy schema: 4 shared dimensions, 5 facts, 9 of 9 tests, rows, units and dollars reconciled to the cent |
+| Notebooks | `03_foundation` · `04_descriptive` · `05_diagnostic` · `08_predictive` · `09_prescriptive` |
+| Dashboards | `06_scorecard.xlsx` (Excel) · `07_issue_tree.pbip` (Power BI) · `10_closed_loop.twb` (Tableau), each also as a PDF |
+| Reports | Architecture and schema diagrams, a 24 × 36 in poster, a business deck and a 14-slide technical deck |
+
+## What is checked, and what isn't
+
+**Checked:**
+
+- 9 of 9 data tests pass; rows, units and dollars reconcile to the cent.
+- The replay with no change gives back the stock ledger exactly before any rule is tested.
+- 14 versions of the rule replayed day by day; the chosen one beats what the stores did on turns, stock and empty shelves.
+- Dashboards opened and refreshed in Excel, Power BI Desktop and Tableau Public.
+
+**Not checked, or limits of the solution:**
+
+- The stop rule alone loses sales: 96.41% served against 98.07%. It needs the weekly rescue.
+- December runs 15.9% low, so the rule cannot plan the holiday build.
+- Gross margin fell 1.7 points; this project does not address it.
+- No live trial yet: next is sending the stop list and rescue orders to buyers monthly and comparing stores that follow them with stores that don't.
 
 ## Seven stages, seven files
 
@@ -106,3 +181,7 @@ Project ② of three connected supply chain projects: ① Walmart M5 (forecast a
 9. Open `dashboards/10_closed_loop.twb` in Tableau Public or Tableau Desktop. It reads the four extracts Notebook 09 writes to `data/exports/10_closed_loop/` by their full path on this Mac; if the folder moves, point Tableau to the new place when it asks.
 
 Item descriptions and vendor names are never loaded: items and vendors appear by number.
+
+## Built with
+
+Python · DuckDB (SQL) · SeaweedFS on k3s · Apache Iceberg · Trino · LightGBM · Excel · Power BI · Tableau Public
